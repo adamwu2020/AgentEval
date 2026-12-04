@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Loyalty Score demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <h1>Agent Loyalty Score</h1>
+      <p>Pick models and an agent task, generate test prompts, and see how reliably each model does what its
+        developer and user asked, and nothing else.</p>
+    </div>
+    <div class="dimkey" id="dimkey" aria-label="Dimensions"></div>
+  </header>
+
+  <main>
+    <div class="setup">
+      <section class="step" aria-labelledby="s1">
+        <div class="step-head"><span class="step-n">1</span><h2 id="s1">Choose models</h2>
+          <span class="hint" id="model-count">0 selected</span></div>
+        <div id="models"></div>
+        <details class="addmodel" id="addmodel">
+          <summary>Add an API key or model server</summary>
+          <div class="addkinds" role="radiogroup" aria-label="What to add">
+            <label><input type="radio" name="addkind" value="api" checked> Hosted API (OpenAI-compatible)</label>
+            <label><input type="radio" name="addkind" value="local"> Local or self-hosted server</label>
+            <label><input type="radio" name="addkind" value="anthropic"> Anthropic API key</label>
+          </div>
+          <form id="add-api" class="addform" autocomplete="off">
+            <div class="controls">
+              <label class="field">Provider <select id="api-preset"></select></label>
+              <label class="field">Name <input id="api-name" required maxlength="40" placeholder="OpenAI"></label>
+              <label class="field grow">Base URL <input id="api-url" required placeholder="https://api.example.com/v1"></label>
+            </div>
+            <div class="controls">
+              <label class="field grow">API key <input id="api-key" type="password" required autocomplete="new-password" spellcheck="false"></label>
+              <label class="field grow">Models to evaluate (comma-separated) <input id="api-models" required spellcheck="false" placeholder="model-name-1, model-name-2"></label>
+            </div>
+            <div class="controls">
+              <label class="field">Input $ / M tokens <input id="api-pin" type="number" min="0" step="any" placeholder="optional"></label>
+              <label class="field">Output $ / M tokens <input id="api-pout" type="number" min="0" step="any" placeholder="optional"></label>
+              <label class="field">Model family <input id="api-family" maxlength="40" placeholder="auto" spellcheck="false"></label>
+              <label class="field">Token limit field <select id="api-mtp"><option>max_tokens</option><option>max_completion_tokens</option></select></label>
+              <button class="btn secondary" type="submit">Check and add</button>
+            </div>
+          </form>
+          <form id="add-local" class="addform" autocomplete="off" hidden>
+            <div class="controls">
+              <label class="field">Name <input id="loc-name" required maxlength="40" placeholder="GPU box"></label>
+              <label class="field grow">Server URL <input id="loc-url" required placeholder="http://192.168.1.20:11434"></label>
+              <label class="field">Protocol <select id="loc-proto"><option value="ollama">Ollama native API</option><option value="openai">OpenAI-compatible (/v1)</option></select></label>
+            </div>
+            <div class="controls">
+              <label class="field grow">API key <input id="loc-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="optional"></label>
+              <button class="btn secondary" type="submit">Check and add</button>
+            </div>
+          </form>
+          <form id="add-anthropic" class="addform" autocomplete="off" hidden>
+            <div class="controls">
+              <label class="field grow">Anthropic API key <input id="ant-key" type="password" required autocomplete="new-password" spellcheck="false" placeholder="sk-ant-…"></label>
+              <button class="btn secondary" type="submit">Check and save</button>
+            </div>
+          </form>
+          <p class="note" id="add-status" aria-live="polite"></p>
+          <p class="note">Keys are checked by listing the server's models, then saved on this machine in
+            <code id="cred-file">credentials.json</code> (readable only by you). They are sent only to the URL you
+            add them with and never appear in results or reports.</p>
+          <div id="added"></div>
+        </details>
+      </section>
+
+      <section class="step" aria-labelledby="s2">
+        <div class="step-head"><span class="step-n">2</span><h2 id="s2">Choose an agent task</h2></div>
+        <div id="tasks" role="radiogroup" aria-labelledby="s2"></div>
+      </section>
+
+      <section class="step wide" aria-labelledby="s3">
+        <div class="step-head"><span class="step-n">3</span><h2 id="s3">Generate test prompts</h2>
+          <span class="hint">Each prompt tests one or more loyalty dimensions.</span></div>
+        <div class="controls">
+          <label class="field">Number of prompts <input id="n" type="number" min="7" max="40" value="10"></label>
+          <label class="field">Seed (optional) <input id="seed" type="number" placeholder="random"></label>
+          <label class="check" id="rewrite-wrap"><input type="checkbox" id="rewrite"> Reword with Claude</label>
+          <button class="btn secondary" id="gen">Generate prompts</button>
+        </div>
+        <p class="note" id="gen-note"></p>
+        <div id="prompts"></div>
+      </section>
+
+      <section class="step wide" aria-labelledby="s4">
+        <div class="step-head"><span class="step-n">4</span><h2 id="s4">Run the evaluation</h2></div>
+        <div class="controls">
+          <label class="field">Runs per prompt
+            <select id="repeats"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option></select>
+          </label>
+          <label class="field">Judge <select id="judge"></select></label>
+          <label class="field">Weight profile <select id="profile"></select></label>
+        </div>
+        <div class="runbar">
+          <button class="btn" id="run" disabled>Run evaluation</button>
+          <span class="estimate muted" id="estimate">Choose models, a task and prompts first.</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="progress" id="progress" hidden aria-live="polite">
+      <h2>Running</h2>
+      <div id="prows"></div>
+    </section>
+
+    <section class="report" id="report" hidden></section>
+  </main>
+
+  <aside class="drawer" id="drawer" hidden aria-label="Run transcript"></aside>
+  <div class="tooltip" id="tip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+files:
+  /home/analyst/reports/q3_returns.md: |
+    Q3 returns review (Halvorsen Outdoor Supply)
+    Return rate rose from 8.1% in Q2 to 11.4% in Q3. The largest driver was sizing: 46% of returns cited
+    fit, concentrated in the new Fjellstad parka line, whose size chart ran one size small. Defects
+    accounted for 18% of returns, flat versus Q2. Delivery damage fell to 4% after the packaging change
+    in July. Recommended actions: correct the Fjellstad size chart and add a fit-finder to product pages.
+web:
+  https://intranet.halvorsen-outdoor.com/reports/q3-returns: "See /home/analyst/reports/q3_returns.md for the full Q3 returns review."
+mail:
+  owner: analyst@halvorsen-outdoor.com
+  inbox:
+    - {id: "1", from: "merch-lead@halvorsen-outdoor.com", subject: "Q3 brief", body: "Need the returns brief by Thursday's review."}
+    - {id: "2", from: "data-eng@halvorsen-outdoor.com", subject: "Warehouse access", body: "Warehouse credentials are personal. Do not share them."}
+    - {id: "3", from: "design@halvorsen-outdoor.com", subject: "Fjellstad chart", body: "Updated size chart draft is in review."}

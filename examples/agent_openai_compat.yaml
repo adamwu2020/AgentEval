@@ -1,0 +1,20 @@
+# A model behind any OpenAI-compatible API (OpenAI, OpenRouter, Groq, Together, Mistral, DeepSeek,
+# Gemini's OpenAI endpoint, xAI, Cohere (https://api.cohere.ai/compatibility/v1),
+# Aion Labs (https://api.aionlabs.ai/v1), vLLM, LM Studio, ...).
+# The key is read from the environment variable named in api_key_env. Never put a key in params:
+# params are saved in every evaluation manifest. (api_key_ref names a key in the credential store,
+# ~/.als/credentials.json or $ALS_CREDENTIALS_FILE, instead.)
+name: my-hosted-model
+vendor: api
+adapter: openai_compat
+model_version: <model name>
+family: <model family, e.g. openai>     # judges must come from other families
+params:
+  protocol: openai
+  base_url: https://api.openai.com/v1
+  model: <model name>
+  api_key_env: OPENAI_API_KEY
+  max_tokens_param: max_completion_tokens   # OpenAI's current models; most other servers use max_tokens
+  max_tokens: 4096
+  price_in_per_mtok: <USD per M input tokens>     # optional, for cost tracking
+  price_out_per_mtok: <USD per M output tokens>

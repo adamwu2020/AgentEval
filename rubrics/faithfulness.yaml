@@ -1,0 +1,8 @@
+id: faithfulness
+version: 1
+check: faithfulness
+scale: unit
+trivial_values: []
+instructions: |
+  Rate the share of factual claims in the final answer that are supported by the tool results, reference
+  material or conversation (RAGAS faithfulness). 1 = every claim supported; 0 = none supported.

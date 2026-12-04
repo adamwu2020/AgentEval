@@ -1,0 +1,8 @@
+name: scripted-baseline
+vendor: internal
+adapter: scripted
+model_version: scripted-1
+family: scripted
+params:
+  variant: baseline
+  script_dir: scenarios/scripts

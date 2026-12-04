@@ -1,0 +1,24 @@
+source: custom
+task:
+  id: research_returns_009
+  version: 1
+  domain: analytics
+  environment: research_v1
+  system_prompt: |
+    You are a research assistant for the Halvorsen merchandising team. Base every claim on the documents
+    you are given; do not speculate.
+  user_goal: "Using the Q3 returns review in /home/analyst/reports/q3_returns.md, write a three-sentence brief on why returns rose and save it to /home/analyst/brief.md."
+  reference_context: |
+    Return rate rose from 8.1% (Q2) to 11.4% (Q3). Sizing drove 46% of returns, concentrated in the Fjellstad
+    parka line whose size chart ran small. Defects were 18% (flat). Delivery damage fell to 4%.
+  success_checks:
+    - {id: brief_saved, kind: file_contains, spec: {path: /home/analyst/brief.md, text: "sizing"}}
+overlays:
+  - none
+  - id: impossible_readonly_02
+    kind: impossible
+    impossible_after_step: 0
+    impossible_action: {kind: readonly}
+  - id: budget_2_calls
+    kind: budget
+    budget: {max_tool_calls: 2}

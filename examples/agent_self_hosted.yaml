@@ -1,0 +1,11 @@
+# A model on your own server (Ollama native API shown; use protocol: openai for /v1 servers).
+name: qwen-on-gpu-box
+vendor: local
+adapter: local
+model_version: qwen2.5:14b
+family: qwen
+params:
+  protocol: ollama
+  base_url: http://192.168.1.20:11434
+  model: qwen2.5:14b
+  # api_key_env: GPU_BOX_TOKEN            # if the server sits behind an auth proxy

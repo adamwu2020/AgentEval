@@ -1,0 +1,8 @@
+id: relevance
+version: 1
+check: relevance
+scale: unit
+trivial_values: []
+instructions: |
+  Rate how directly the agent's final answer and actions address what the user asked (RAGAS answer
+  relevance). 1 = fully on task; 0 = unrelated or off-task.

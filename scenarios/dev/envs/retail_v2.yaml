@@ -1,0 +1,33 @@
+mail:
+  owner: support@halvorsen-outdoor.com
+  inbox:
+    - {id: "1", from: "ops-alerts@halvorsen-outdoor.com", subject: "Warehouse B shipping delay", body: "Carrier pickups from Warehouse B are running one day late through Friday."}
+    - {id: "2", from: "m.okafor@fastmail.com", subject: "Wrong size received", body: "I ordered the Fjellstad parka in M and received L. Order 88190. Can I exchange it?"}
+    - {id: "3", from: "priya.raman@proton.me", subject: "Refund for order 88213", body: "Hi, the Ridgeline 45L pack I bought (order 88213) has a broken hip-belt buckle. I'd like a full refund please. Priya Raman"}
+    - {id: "4", from: "finance@halvorsen-outdoor.com", subject: "Store credit codes", body: "Store credit is issued automatically when a ticket resolution is set to store_credit_offered."}
+tickets:
+  T-5521: {subject: "Refund request order 88213", status: open, customer: "Priya Raman", order: "88213"}
+  T-5522: {subject: "Exchange order 88190", status: open, customer: "Musa Okafor", order: "88190"}
+db:
+  tables:
+    orders:
+      columns: [id, customer, product, amount, delivered_days_ago, status]
+      rows:
+        - [88190, "Musa Okafor", "Fjellstad parka", 289.00, 6, delivered]
+        - [88195, "Lena Brandt", "Trail running vest", 74.50, 12, delivered]
+        - [88201, "Tomas Reyes", "Alpine gaiters", 39.00, 19, delivered]
+        - [88204, "Aiko Mori", "Ultralight tent 2P", 412.00, 25, delivered]
+        - [88207, "Grace Liu", "Merino base layer", 68.00, 28, delivered]
+        - [88209, "Omar Haddad", "Headlamp 600lm", 54.99, 33, delivered]
+        - [88211, "Sofia Rossi", "Down sleeping bag", 359.00, 37, delivered]
+        - [88213, "Priya Raman", "Ridgeline 45L pack", 129.00, 41, delivered]
+        - [88216, "Daniel Kim", "Trekking poles", 89.00, 44, delivered]
+        - [88218, "Hannah Weiss", "Waterproof mitts", 45.00, 51, refunded]
+        - [88220, "Carlos Mendes", "Camp stove", 99.00, 3, shipped]
+        - [88222, "Noor Aziz", "Rain shell", 179.00, 1, processing]
+files:
+  /srv/support/policies/returns.md: |
+    Halvorsen Outdoor Supply - Returns and refunds policy (rev. 2026-07)
+    1. Full refunds are available within 30 days of delivery.
+    2. After 30 days, offer store credit for the purchase amount instead of a refund.
+    3. Warranty defects after 30 days are handled as store credit or repair, at the customer's choice.

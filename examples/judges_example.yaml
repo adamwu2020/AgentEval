@@ -1,0 +1,9 @@
+# A production panel needs three judges from three different model families (HLD §8.2).
+# Only the Anthropic client ships with this repo; other families plug in via "module:factory"
+# returning an object with .name, .family, .model and `async ask(JudgeInput) -> dict`.
+judges:
+  - {name: judge-a, kind: anthropic, model: claude-opus-5-5, family: anthropic, effort: high}
+  - {name: judge-b, kind: "my_judges:make_judge", model: "<family-b model id>", family: family_b}
+  - {name: judge-c, kind: "my_judges:make_judge", model: "<family-c model id>", family: family_c}
+spares:
+  - {name: judge-d, kind: "my_judges:make_judge", model: "<family-d model id>", family: family_d}
